@@ -33,7 +33,6 @@ export default defineConfig({
   description: '按知识点的 CSS 教程：基础、进阶、高级，每个知识点配图示、可交互 demo 与常见问题',
   base: '/css-concept-course/',
   cleanUrls: true,
-  ignoreDeadLinks: [/^\/examples\//, /^\.\.\/\.\.\/examples\//],
   lastUpdated: true,
   head: [['meta', { name: 'theme-color', content: '#3f6b2a' }]],
   markdown: {
@@ -44,9 +43,9 @@ export default defineConfig({
           for (const child of token.children) {
             if (child.type !== 'link_open') continue
             const href = child.attrGet('href') || ''
-            const m = href.match(/^(?:\.\.\/)+examples\/(.+\.html)(?:#.*)?$/)
+            const m = href.match(/^(?:\.\.\/)+examples\/(.+\.html)(#.*)?$/)
             if (m) {
-              child.attrSet('href', `/css-concept-course/examples/${m[1]}`)
+              child.attrSet('href', `/css-concept-course/examples/${m[1]}${m[2] || ''}`)
               // 直接打开 demo 时另开标签页，避免离开当前教程页。
               child.attrSet('target', '_blank')
               child.attrSet('rel', 'noopener noreferrer')
